@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实验结果 · RobustRun</title>
+<meta name="claude:search" content="Results page of RobustRun (稳行智测): animated charts of failure modes found by active search versus random testing, success rates with recovery data, and baseline performance drops across six edge scenarios. Dark data page in Chinese.">
+<meta name="description" content="稳行智测 RobustRun：面向服务机器人与具身智能的部署前可靠性测试平台。先找失败，再谈可靠。">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="nav"><div class="in">
+  <a class="brand" href="index.html"><img src="img/logo.png" alt="序绎智能 Eunetis AI"><b>稳行智测 RobustRun</b></a>
+  <nav class="links" aria-label="主导航"><a href="index.html" data-p="index">首页</a><a href="demo.html" data-p="demo">Demo</a><a href="results.html" data-p="results">实验结果</a><a href="product.html" data-p="product">数据产品</a><a href="team.html" data-p="team">团队</a><a class="cta" href="team.html#contact">联系我们</a></nav>
+</div></header>
+<main>
+<style>
+.base{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px;position:relative;z-index:1}
+.base div{padding:20px}
+.base .num{font-size:clamp(30px,3.6vw,46px);color:var(--blue2);display:block;line-height:1.05}
+.base small{color:var(--mute)}
+@media(max-width:760px){.base{grid-template-columns:1fr 1fr}}
+.finding{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center}
+.finding .big{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:clamp(72px,10vw,140px);line-height:.95;letter-spacing:-.04em}
+.finding p{color:#3a4560}
+.chart{padding:24px}
+#line{width:100%;height:260px;display:block}
+#line .ln{stroke-dasharray:1;stroke-dashoffset:1}
+#line.drawn .ln{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:8px}
+.leg i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:130px minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:15px}
+.bar .t{height:28px;background:#edf2fc;border-radius:8px;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:8px;background:#8fabef;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.bar.hl .t i{background:linear-gradient(90deg,#f0625c,#e5322d)}
+.bar.hatch .t i{background:repeating-linear-gradient(45deg,#8fabef 0 7px,#c9d7f8 7px 14px)}
+.bar .v{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;text-align:right;font-size:18px}
+.scn{display:grid;gap:10px}
+.scn .row{display:grid;grid-template-columns:72px minmax(0,1fr) 48px;gap:12px;align-items:center;font-size:14px}
+.scn .t{height:18px;background:#edf2fc;border-radius:6px;overflow:hidden}
+.scn .t i{display:block;height:100%;background:var(--blue);border-radius:6px;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.scn .row.z .t i{background:#9aa6c0}
+.scn .sv{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;text-align:right}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:20px}
+.tbl th,.tbl td{padding:10px 14px;border-top:1px solid var(--line);text-align:right}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl thead th{color:var(--mute);font-weight:500;border-top:0}
+.tbl tr.z td{color:var(--mute)}
+.note{color:var(--mute);font-size:14px;margin-top:14px}
+@media(max-width:900px){.finding{grid-template-columns:1fr}}
+@media(max-width:520px){.bar{grid-template-columns:96px minmax(0,1fr) 46px;font-size:13px}}
+</style>
+
+<section class="phero grid-bg">
+  <div class="in">
+    <div class="kicker">实验结果</div>
+    <h1>同样的测试预算，<br>多找到 <span style="color:var(--red)">2.4 倍</span>的失败</h1>
+    <p class="lead">我们在仿真中对三个开源导航基线做了系统测试。下面三组结果回答三个问题：主动搜索能不能更快找到问题？恢复数据有没有用？现有模型在边缘场景下有多脆弱？</p>
+    <div class="base">
+      <div class="card"><span class="num" data-to="6">6</span><small>类边缘场景</small></div>
+      <div class="card"><span class="num" data-to="3">3</span><small>类任务</small></div>
+      <div class="card"><span class="num" data-to="12000">12000</span><small>仿真回合</small></div>
+      <div class="card"><span class="num" data-to="1000" data-suf="+">1000+</span><small>失败回合</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in finding">
+    <div class="rv">
+      <div class="kicker">01 · 失败搜索</div>
+      <div class="big" style="color:var(--red)" data-to="2.4" data-dec="1" data-suf="×">2.4×</div>
+      <h2 style="font-size:clamp(24px,2.6vw,34px)">主动搜索更会找问题</h2>
+      <p>1,000 次测试中，主动搜索发现 24 种去重失败模式，随机测试只发现 10 种。对比的重点是：相同预算下，能不能覆盖更多不同类型的失败。</p>
+    </div>
+    <div class="chart card rv d1">
+      <h3>不同测试预算下的去重失败模式数</h3>
+      <svg id="line" role="img" aria-label="折线图：测试预算从 200 到 1000 次，主动搜索发现的失败模式从 10 增至 24，随机测试从 4 增至 10"></svg>
+      <div class="leg" id="leg"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--bg2)">
+  <div class="in finding">
+    <div class="rv">
+      <div class="kicker">02 · 恢复数据</div>
+      <div class="big" style="color:var(--blue2)">+<span data-to="27">27</span><span style="display:block;font-size:.2em;letter-spacing:0;margin-top:10px">个百分点</span></div>
+      <h2 style="font-size:clamp(24px,2.6vw,34px)">“失败→恢复”数据真的有用</h2>
+      <p>基线在扰动场景中的成功率是 40%。加入 600 个成功回合只到 48%，而加入 600 个恢复回合达到 67%，比等量成功回合高 19 个百分点。</p>
+    </div>
+    <div class="chart card rv d1">
+      <h3>扰动场景成功率</h3>
+      <div class="bars" style="margin-top:18px">
+        <div class="bar"><span>基线</span><span class="t"><i data-w="40" style="width:40%"></i></span><span class="v">40%</span></div>
+        <div class="bar"><span>+600 成功回合</span><span class="t"><i data-w="48" style="width:48%"></i></span><span class="v">48%</span></div>
+        <div class="bar hl"><span>+600 恢复回合</span><span class="t"><i data-w="67" style="width:67%"></i></span><span class="v" style="color:var(--red)">67%</span></div>
+        <div class="bar hatch"><span>+300 筛选恢复</span><span class="t"><i data-w="63" style="width:63%"></i></span><span class="v">63%</span></div>
+      </div>
+      <p class="note">斜纹为参照组：300 个筛选恢复回合达到 63%，数据筛选的价值有待进一步验证。</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in finding">
+    <div class="rv">
+      <div class="kicker">03 · 边缘场景</div>
+      <div class="big" style="color:var(--red)">−<span data-to="42.2" data-dec="1">42.2</span><span style="display:block;font-size:.2em;letter-spacing:0;margin-top:10px">个百分点</span></div>
+      <h2 style="font-size:clamp(24px,2.6vw,34px)">现有模型在边缘场景下很脆弱</h2>
+      <p>选取 Ai2 等机构的开源研究基线：FLaRe（强化微调）、SPOC（模仿学习）、PoliFormer（强化学习），覆盖三类路线。三模型平均成功率从 72.3% 降至 30.2%。</p>
+    </div>
+    <div class="chart card rv d1">
+      <h3>各场景成功率（三模型均值，%）</h3>
+      <div class="scn" id="scn" style="margin-top:18px"></div>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>场景</th><th>FLaRe</th><th>SPOC</th><th>PoliFormer</th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const sc=[['无扰动',82,71,64],['角落',38,30,24],['盲区',41,33,27],['易碎物',45,37,30],['临界点',35,28,22],['危险设备',30,24,19],['动态障碍',33,26,21]];
+document.getElementById('scn').innerHTML=sc.map(([n,a,b,c],i)=>{const m=((a+b+c)/3).toFixed(1);return `<div class="row${i?'':' z'}"><span>${n}</span><span class="t"><i data-w="${m}" style="width:${m}%"></i></span><span class="sv">${m}</span></div>`}).join('');
+document.getElementById('tb').innerHTML=sc.map(([n,a,b,c],i)=>`<tr class="${i?'':'z'}"><td>${n}</td><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join('');
+}
+</script>
+
+<section class="band" style="padding-top:0">
+  <div class="in"><a class="next rv" href="product.html"><div><small>下一页</small><b>数据产品：我们交付什么</b></div><span class="arr">→</span></a></div>
+</section>
+</main>
+<footer class="foot"><div class="in">
+  <span>稳行智测 RobustRun · 序绎智能 Eunetis AI · 香港科技大学（广州）科技初创项目</span>
+  <nav><a href="index.html">首页</a><a href="demo.html">Demo</a><a href="results.html">实验结果</a><a href="product.html">数据产品</a><a href="team.html">团队</a></nav>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

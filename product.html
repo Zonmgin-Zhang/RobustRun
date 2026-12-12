@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据产品 · RobustRun</title>
+<meta name="claude:search" content="Product page of RobustRun (稳行智测): three failure and recovery data products for embodied AI companies, the purchase and acceptance flow, safety governance and how it differs from in-house collection. Dark product page in Chinese.">
+<meta name="description" content="稳行智测 RobustRun：面向服务机器人与具身智能的部署前可靠性测试平台。先找失败，再谈可靠。">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="nav"><div class="in">
+  <a class="brand" href="index.html"><img src="img/logo.png" alt="序绎智能 Eunetis AI"><b>稳行智测 RobustRun</b></a>
+  <nav class="links" aria-label="主导航"><a href="index.html" data-p="index">首页</a><a href="demo.html" data-p="demo">Demo</a><a href="results.html" data-p="results">实验结果</a><a href="product.html" data-p="product">数据产品</a><a href="team.html" data-p="team">团队</a><a class="cta" href="team.html#contact">联系我们</a></nav>
+</div></header>
+<main>
+<style>
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px;position:relative;z-index:1}
+.prod{overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,border-color .3s}
+.prod:hover{transform:translateY(-6px);border-color:var(--blue)}
+.prod .im{background:#f3f6fd}
+.prod img{width:100%;aspect-ratio:3/2;object-fit:contain;transition:transform .6s}
+.prod:hover img{transform:scale(1.06) rotate(-1deg)}
+.prod .t{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prod .q{font-weight:700;color:var(--blue2)}
+.prod p{margin:0;color:#3a4560;font-size:15px}
+.prod small{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(max-width:900px){.prods{grid-template-columns:1fr}}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:36px;position:relative}
+.flow div{padding:26px 24px;position:relative}
+.flow div+div{border-left:1px dashed var(--line)}
+.flow .num{font-size:52px;line-height:1;color:var(--blue);display:block;margin-bottom:10px}
+.flow b{display:block;font-size:20px}
+.flow span{color:var(--mute)}
+.flow::before{content:"";position:absolute;left:24px;right:24px;top:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--blue2),var(--green));border-radius:2px}
+@media(max-width:760px){.flow{grid-template-columns:1fr}.flow div+div{border-left:0;border-top:1px dashed var(--line)}}
+.acc{width:100%;border-collapse:collapse;margin-top:24px;font-size:15px}
+.acc th,.acc td{padding:14px 18px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.acc th{width:22%;color:var(--blue2)}
+.price{margin-top:20px;padding:20px 22px;border-radius:16px;background:#eef3ff;border:1px solid #c7d6fb}
+.safe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:30px}
+.safe h3{color:var(--blue2);margin-bottom:14px}
+.safe ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.safe li{padding:16px 18px}
+.safe li b{display:block;margin-bottom:2px}
+.safe li span{display:block;color:var(--mute);font-size:15px}
+.safe li em{font-style:normal;color:var(--red);font-size:14px}
+@media(max-width:820px){.safe{grid-template-columns:1fr}}
+.cmp{width:100%;border-collapse:collapse;font-size:15px;margin-top:24px}
+.cmp th,.cmp td{padding:14px 16px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp thead th{color:var(--mute);font-weight:500;border-top:0}
+.cmp td:first-child{font-weight:700;white-space:nowrap}
+.cmp td:nth-child(2){color:var(--ink)}
+.cmp td:nth-child(3){color:var(--mute)}
+.moat{margin-top:20px;padding:20px 22px;border-left:4px solid var(--green);background:#ecf8f1;border-radius:0 14px 14px 0}
+</style>
+
+<section class="phero grid-bg">
+  <div class="in">
+    <div class="kicker">数据产品</div>
+    <h1>成功示范教机器人怎么走，<br><span style="color:var(--blue2)">我们的数据教它出错后怎么办</span></h1>
+    <p class="lead">测试平台就像一条生产线：场景生成、模糊测试与真机采集持续产出失败与恢复数据，报告与回放记录证明数据质量。目标客户是具身模型公司，以及机器人企业的模型和策略研发团队。</p>
+    <div class="prods">
+      <article class="prod card rv"><div class="im"><img src="img/d1.jpg" alt=""></div><div class="t"><h3>失败数据包</h3><span class="q">什么条件下、哪一步失败？</span><p>场景条件、观测 / 动作序列与失败标签。</p><small>用于困难样本补充与失败识别 · 对应首次测试与失效建档</small></div></article>
+      <article class="prod card rv d1"><div class="im"><img src="img/d2.jpg" alt=""></div><div class="t"><h3>失败—恢复配对数据</h3><span class="q">偏离后，怎样纠错并继续执行？</span><p>失败起点、接管动作，以及恢复过程与结果。</p><small>用于恢复策略训练与评估</small></div></article>
+      <article class="prod card rv d2"><div class="im"><img src="img/d3.jpg" alt=""></div><div class="t"><h3>持续增量数据</h3><span class="q">新版本还有哪些薄弱任务？</span><p>按任务与版本更新样本，记录覆盖与来源。</p><small>用于新任务适配与持续迭代 · 对应年度回归订阅</small></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <div class="kicker rv">交易与验收</div>
+    <h2 class="rv">先确认可用，再扩大采购</h2>
+    <div class="flow card rv">
+      <div><span class="num">1</span><b>限定任务与规格</b><span>机器人配置、失败类别与授权</span></div>
+      <div><span class="num">2</span><b>付费小批验证</b><span>先验收数据，再验证训练价值</span></div>
+      <div><span class="num">3</span><b>批量采购 / 持续补数</b><span>范围、交付量与付款节点写入合同</span></div>
+    </div>
+    <div class="scroll rv"><table class="acc">
+      <tr><th>数据交付验收</th><td>有效且去重的样本量、失败类型覆盖、轨迹完整性；标注抽检、接口适配、数据来源与训练使用权</td></tr>
+      <tr><th>训练价值验证</th><td>固定基线模型、训练预算和独立测试集；比较加入数据前后的任务表现、恢复率或接管率</td></tr>
+    </table></div>
+    <div class="price rv"><b>计价：</b>按验收合格的数据包 / 轨迹收费，采集难度、适配与授权另计。试点共同确定阈值、抽检比例与不合格返采规则；训练增益作为扩单依据或另约效果条款。商业模式为首次测试与失效建档、年度回归订阅，以及平台与 API 授权。</div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--bg2)">
+  <div class="in">
+    <div class="kicker rv">安全治理</div>
+    <h2 class="rv">主动制造失败，前提是测试本身安全可控</h2>
+    <div class="safe">
+      <div><h3 class="rv">真机侧安全控制</h3><ul>
+        <li class="card rv"><b>扰动许可</b><span>仅在许可区域内执行，遵守速度与动作范围限制。</span></li>
+        <li class="card rv d1"><b>任务与现场安全</b><span>急停、禁入区、避障距离、速度上限；异常告警与隔离，实时监控、异常即停。</span><em>条件不满足时禁止执行或终止任务</em></li>
+        <li class="card rv d2"><b>隐私与数据安全</b><span>客户模型在客户侧或隔离环境运行；最小必要采集，数据加密，客户数据不出域。</span></li>
+      </ul></div>
+      <div><h3 class="rv">评测侧质量检查</h3><ul>
+        <li class="card rv"><b>数据质量</b><span>传感器同步、标定校验、帧丢失率。</span><em>不通过：重新采集</em></li>
+        <li class="card rv d1"><b>判定质量</b><span>VLM 视频与碰撞信号一致性、置信度。</span><em>不通过：人工复核</em></li>
+        <li class="card rv d2"><b>复现质量</b><span>扰动向量与种子重放，目标复现率 ≥ 95%。</span><em>不通过：标记不可复现并剔除</em></li>
+        <li class="card rv d3"><b>交付质量</b><span>F→R schema、报告完整性与审核状态。</span><em>不通过：禁止正式交付</em></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <div class="kicker rv">为什么外采</div>
+    <h2 class="rv">客户可以自采，我们用成本和周期证明值得买</h2>
+    <div class="scroll rv"><table class="cmp">
+      <thead><tr><th>客户已有选择</th><th>稳行智测拟提供的差异</th><th>客户可检验的指标</th></tr></thead>
+      <tbody>
+        <tr><td>内部团队自采</td><td>专门搜索低频失败并配对恢复轨迹，减少研发团队临时布场与返工</td><td>同口径总成本与交付周期；合格、去重样本的产出效率</td></tr>
+        <tr><td>综合数据供应商</td><td>聚焦失败 / 恢复的任务化产品，每条样本关联条件、过程与结果</td><td>与同类数据的对照训练；恢复能力增益与客户复购</td></tr>
+        <tr><td>开源 / 仿真工具</td><td>把工具变成适配客户配置的数据交付，补齐真机复核、标注与质量检查</td><td>接口兼容、可复跑记录；抽检质量与场景适用范围</td></tr>
+      </tbody>
+    </table></div>
+    <div class="moat rv"><b>可积累的壁垒：</b>场景模板、失败分类、采集接口与质量流程，降低下一次交付的边际成本。先用同任务付费小样证明“值得买”；高度专有且自采成熟的任务可由客户保留自建。</div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in"><a class="next rv" href="team.html"><div><small>下一页</small><b>认识团队</b></div><span class="arr">→</span></a></div>
+</section>
+</main>
+<footer class="foot"><div class="in">
+  <span>稳行智测 RobustRun · 序绎智能 Eunetis AI · 香港科技大学（广州）科技初创项目</span>
+  <nav><a href="index.html">首页</a><a href="demo.html">Demo</a><a href="results.html">实验结果</a><a href="product.html">数据产品</a><a href="team.html">团队</a></nav>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

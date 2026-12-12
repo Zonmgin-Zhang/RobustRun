@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>团队 · RobustRun</title>
+<meta name="claude:search" content="Team page of RobustRun (稳行智测): founders and advisors from HKUST (Guangzhou), research background, lab equipment and contact details. Dark team page in Chinese.">
+<meta name="description" content="稳行智测 RobustRun：面向服务机器人与具身智能的部署前可靠性测试平台。先找失败，再谈可靠。">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="nav"><div class="in">
+  <a class="brand" href="index.html"><img src="img/logo.png" alt="序绎智能 Eunetis AI"><b>稳行智测 RobustRun</b></a>
+  <nav class="links" aria-label="主导航"><a href="index.html" data-p="index">首页</a><a href="demo.html" data-p="demo">Demo</a><a href="results.html" data-p="results">实验结果</a><a href="product.html" data-p="product">数据产品</a><a href="team.html" data-p="team">团队</a><a class="cta" href="team.html#contact">联系我们</a></nav>
+</div></header>
+<main>
+<style>
+.ppl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:36px;position:relative;z-index:1}
+.ppl.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
+.pp{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;padding:22px;transition:transform .35s,border-color .3s}
+.pp:hover{transform:translateY(-5px);border-color:var(--blue)}
+.pp img{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.pp h3{margin:0;font-size:22px}
+.pp .r{font-size:13px;color:#fff;background:var(--blue);border-radius:999px;padding:3px 10px;display:inline-block;margin:8px 0}
+.pp .org{font-size:14px;color:var(--mute)}
+.pp .duty{font-size:15px;font-weight:700;color:var(--red);margin:8px 0}
+.pp ul{margin:0;padding-left:1.1em;font-size:14px;color:#3a4560}
+@media(max-width:1000px){.ppl.three{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.ppl,.ppl.three{grid-template-columns:1fr}.pp{grid-template-columns:76px minmax(0,1fr)}.pp img{width:76px;height:76px}}
+.award{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:30px;align-items:center}
+.award img{border-radius:16px;background:#fff;box-shadow:0 20px 50px rgba(31,90,240,.12)}
+.award .num{font-size:clamp(50px,7vw,90px);color:var(--red);line-height:1;display:block}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.res div{padding:22px}
+.res b{display:block;color:var(--blue2);margin-bottom:8px}
+.res ul{margin:0;padding-left:1.1em;color:#3a4560;font-size:15px}
+@media(max-width:900px){.award,.res{grid-template-columns:1fr}}
+.lab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.lab figure{margin:0;overflow:hidden;border-radius:16px}
+.lab img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s}
+.lab figure:hover img{transform:scale(1.06)}
+.lab figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+@media(max-width:900px){.lab{grid-template-columns:1fr 1fr}}
+#contact{background:linear-gradient(135deg,#0f2b8f,#2f6bff);position:relative;overflow:hidden}
+#contact::after{content:"";position:absolute;width:600px;height:600px;right:-200px;top:-300px;border-radius:50%;border:1px solid rgba(255,255,255,.2);box-shadow:0 0 0 80px rgba(255,255,255,.03),0 0 0 160px rgba(255,255,255,.02)}
+.ct{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center;position:relative;z-index:1}
+.ct p{color:#dbe6ff;font-size:17px}
+.mail{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:26px}
+.mail a{color:#fff;font-size:clamp(18px,2vw,24px);font-weight:700;word-break:break-all}
+.mail .btn{margin-top:16px;background:#fff;color:#0f2b8f}
+@media(max-width:820px){.ct{grid-template-columns:1fr}}
+</style>
+
+<section class="phero grid-bg">
+  <div class="in">
+    <div class="kicker">团队</div>
+    <h1>来自港科大（广州）的<br>可靠性与 AI 安全团队</h1>
+    <p class="lead">团队在模型安全方向有对抗攻击、后门检测与越狱攻击的研究积累，并有智能车测试、智能体工程落地与数据质量评估的产业经验。</p>
+    <div class="ppl">
+      <article class="pp card rv"><img src="img/p_liao.jpg" alt="廖一凡"><div><h3>廖一凡</h3><span class="r">项目主要负责人</span><div class="org">香港科技大学（广州）博士生 · 物联网学域</div><div class="duty">负责总体方案、物理模糊测试框架与客户对接</div><ul><li>NUS 人工智能硕士，重庆大学机械工程本科</li><li>ASE 2024、CVPR 2026、NDSS 2027</li><li>2025 中国智能车未来挑战赛离线测试算法大赛一等奖</li></ul></div></article>
+      <article class="pp card rv d1"><img src="img/p_wei.jpg" alt="魏嘉珩"><div><h3>魏嘉珩</h3><span class="r">项目指导老师</span><div class="org">香港科技大学（广州）助理教授 · 数据科学与分析学域</div><div class="duty">负责学术指导与鲁棒学习方法论</div><ul><li>UC Santa Cruz 计算机博士，布朗大学硕士，西安交大少年班</li><li>ICML 2025、ICLR 2025、KDD 2025、AAAI 2025 等 20 余篇一作 / 通讯；Google Scholar 引用 1,400+</li><li>杭州五维数据有限责任公司联合创始人、首席科学家；曾任 Accenture 高级 AI 研究科学家</li><li>华为天才少年 Offer；CSE &amp; ACM Dissertation Award（2024 年度，仅 1 人）</li></ul></div></article>
+    </div>
+    <div class="ppl three">
+      <article class="pp card rv"><img src="img/p_sun.jpg" alt="孙震"><div><h3>孙震</h3><span class="r">核心成员</span><div class="org">港科大（广州）博士生 · 数据科学与分析学域</div><div class="duty">失败挖掘与评测</div><ul><li>香港城市大学计算机科学硕士，北京邮电大学本科</li><li>IEEE S&amp;P 2025、ACL 2025、EMNLP 2026</li><li>2025 DSA Excellent Research Award</li></ul></div></article>
+      <article class="pp card rv d1"><img src="img/p_zhang.jpg" alt="张宗民"><div><h3>张宗民</h3><span class="r">核心成员</span><div class="org">港科大（广州）博士生 · 数据科学与分析学域</div><div class="duty">感知失效注入与容错训练</div><ul><li>香港城市大学计算机科学硕士，新南威尔士大学本科</li><li>SocialMeta 2024 最佳论文奖</li><li>2025 中国智能车未来挑战赛离线测试算法大赛一等奖</li></ul></div></article>
+      <article class="pp card rv d2"><img src="img/p_zheng.jpg" alt="郑心湖"><div><h3>郑心湖</h3><span class="r">核心成员</span><div class="org">港科大（广州）助理教授 · 物联网学域</div><ul><li>明尼苏达大学博士，国家优青（海外）2023</li><li>累计发表论文 80 余篇，第一 / 通讯作者 40 余篇，引用 4,700 余次</li><li>第八届中国工程前沿杰出青年学者</li><li>2023 中国自动化学会自然科学一等奖</li></ul></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--bg2)">
+  <div class="in">
+    <div class="award">
+      <img class="rv" src="img/factory.jpg" alt="电信数采工厂项目现场">
+      <div class="rv d1">
+        <div class="kicker">竞赛与项目</div>
+        <span class="num">一等奖</span>
+        <h2 style="font-size:clamp(24px,2.8vw,36px)">2025 中国智能车未来挑战赛 · 离线测试算法大赛</h2>
+        <p class="lead">课题为认知启发的风险驾驶场景关键目标定位。团队还参与了电信数采工厂项目，积累从仿真走向真实产线的经验。</p>
+      </div>
+    </div>
+    <div class="res">
+      <div class="card rv"><b>模型安全研究积累</b><ul><li>对抗攻击：NDSS 2027</li><li>后门检测：IEEE S&amp;P 2025</li><li>越狱攻击：EMNLP 2025</li></ul></div>
+      <div class="card rv d1"><b>导师产业经验 · Accenture &amp; NVIDIA AI Refinery</b><ul><li>负责多个 Agent 的设计、鲁棒训练与部署</li><li>积累智能体可靠性建设与工程落地经验</li></ul></div>
+      <div class="card rv d2"><b>导师产业经验 · 大模型训练数据估值</b><ul><li>用于 Meta–Accenture 数据交易</li><li>ICLR 2025，相关方法用于 Llama 3 部分训练数据质量评测</li></ul></div>
+    </div>
+    <div class="lab">
+      <figure class="rv"><img src="img/bench1.jpg" alt="SO-101 桌面级机械臂测试台"><figcaption>桌面级测试台（SO-101 两臂 BOM ≈ ¥1,343）</figcaption></figure>
+      <figure class="rv d1"><img src="img/bench2.jpg" alt="SO-101 机械臂侧视"><figcaption>低成本真机复现</figcaption></figure>
+      <figure class="rv d2"><img src="img/gpu.jpg" alt="GPU 服务器机房"><figcaption>异构 GPU 训练集群</figcaption></figure>
+      <figure class="rv d3"><img src="img/real.jpg" alt="双臂机器人真机测试"><figcaption>真机复现确认</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="in ct">
+    <div>
+      <h2>让机器人在部署前就暴露风险</h2>
+      <p>如果你在做服务机器人、导航方案或具身模型，我们可以先在限定任务上做一次付费小批验证：先验收失败与恢复数据，再验证训练价值。</p>
+    </div>
+    <div class="mail">
+      <div style="font-size:14px;color:#cfdcff;margin-bottom:6px">联系邮箱</div>
+      <a href="mailto:jiahengwei@hkust-gz.edu.cn">jiahengwei@hkust-gz.edu.cn</a>
+      <div><button class="btn" type="button" id="copy">复制邮箱</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="in">
+  <span>稳行智测 RobustRun · 序绎智能 Eunetis AI · 香港科技大学（广州）科技初创项目</span>
+  <nav><a href="index.html">首页</a><a href="demo.html">Demo</a><a href="results.html">实验结果</a><a href="product.html">数据产品</a><a href="team.html">团队</a></nav>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

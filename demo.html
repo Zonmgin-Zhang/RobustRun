@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo · RobustRun</title>
+<meta name="claude:search" content="Demo page of RobustRun (稳行智测): a demo video and an interactive six-step simulation walkthrough of failure discovery and recovery, the three-agent test loop, and a reproducible regression report sample. Dark tech product page in Chinese.">
+<meta name="description" content="稳行智测 RobustRun：面向服务机器人与具身智能的部署前可靠性测试平台。先找失败，再谈可靠。">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="nav"><div class="in">
+  <a class="brand" href="index.html"><img src="img/logo.png" alt="序绎智能 Eunetis AI"><b>稳行智测 RobustRun</b></a>
+  <nav class="links" aria-label="主导航"><a href="index.html" data-p="index">首页</a><a href="demo.html" data-p="demo">Demo</a><a href="results.html" data-p="results">实验结果</a><a href="product.html" data-p="product">数据产品</a><a href="team.html" data-p="team">团队</a><a class="cta" href="team.html#contact">联系我们</a></nav>
+</div></header>
+<main>
+<style>
+.player{border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 30px 80px rgba(31,90,240,.18);position:relative;z-index:1}
+.player video{width:100%;aspect-ratio:16/9;background:#000}
+.vnote{color:var(--mute);font-size:14px;margin-top:12px;position:relative;z-index:1}
+.demo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;margin-top:36px;align-items:start}
+.stage{border-radius:20px;overflow:hidden;border:2px solid var(--blue);position:relative;background:#fff;transition:border-color .4s,box-shadow .4s;box-shadow:0 12px 40px rgba(31,90,240,.18)}
+.stage.fail{border-color:var(--red);box-shadow:0 0 50px rgba(255,69,58,.35)}
+.stage.ok{border-color:var(--green);box-shadow:0 0 50px rgba(38,201,120,.3)}
+.stage img{width:100%;aspect-ratio:662/253;object-fit:cover}
+.stage img.swap{animation:sw .5s ease}
+@keyframes sw{from{opacity:.2;transform:scale(1.03)}}
+.badge{position:absolute;left:14px;top:14px;background:var(--blue);color:#fff;font-weight:700;border-radius:999px;padding:6px 14px;font-size:15px}
+.badge.fail{background:var(--red)}.badge.ok{background:var(--green)}
+.prog{height:4px;background:var(--line);border-radius:2px;margin-top:14px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--blue2);transition:width .5s}
+.cap2{font-size:20px;font-weight:700;margin-top:14px}
+.ctrl{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.ctrl button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.ctrl button:hover{border-color:var(--blue2)}
+.steps{display:grid;gap:8px}
+.steps button{all:unset;cursor:pointer;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);transition:border-color .3s,transform .3s}
+.steps button:hover{transform:translateX(4px)}
+.steps button:focus-visible{outline:3px solid var(--blue2)}
+.steps .n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(31,90,240,.1);color:var(--blue2);font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700}
+.steps b{display:block;font-size:16px}
+.steps span{font-size:14px;color:var(--mute)}
+.steps button[aria-current=true]{border-color:var(--blue)}
+.steps button[aria-current=true] .n{background:var(--blue);color:#fff}
+.steps button.f[aria-current=true]{border-color:var(--red)}.steps button.f[aria-current=true] .n{background:var(--red)}
+.steps button.r[aria-current=true]{border-color:var(--green)}.steps button.r[aria-current=true] .n{background:var(--green)}
+@media(max-width:900px){.demo{grid-template-columns:1fr}}
+
+.agents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.agent{padding:24px}
+.agent .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(31,90,240,.1);margin-bottom:16px}
+.agent .ic svg{width:28px;height:28px;stroke:var(--blue2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.agent p{color:#3a4560;font-size:15px;margin:0 0 10px}
+.agent small{color:var(--red);font-size:14px}
+.human{margin-top:18px;padding:18px 20px;border-radius:16px;background:#fff3f2;border:1px solid #f7c2bf}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.pics figure{margin:0}
+.pics img{border-radius:14px;width:100%;aspect-ratio:16/10;object-fit:cover}
+.pics figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+@media(max-width:900px){.agents,.pics{grid-template-columns:1fr}}
+
+.report{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;margin-top:36px;align-items:start}
+.old{padding:18px}
+.old img{border-radius:10px;background:#fff;border:1px solid var(--line);filter:grayscale(.3)}
+.old p{color:var(--mute);font-size:15px;margin:14px 0 0}
+.rc{overflow:hidden}
+.rc header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 20px;background:var(--blue);color:#fff;font-weight:700}
+.vs{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:12px;padding:18px 20px}
+.vs img{border-radius:10px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.verdict{border-radius:12px;display:grid;place-content:center;text-align:center;font-size:14px;padding:10px}
+.verdict .num{font-size:32px;display:block}
+.verdict.f{background:#ffeceb;color:var(--red)}
+.verdict.p{background:#e6f7ee;color:var(--green)}
+.kv{width:100%;border-collapse:collapse;font-size:15px}
+.kv th,.kv td{text-align:left;padding:10px 20px;border-top:1px solid var(--line);vertical-align:top}
+.kv th{width:28%;color:var(--mute);font-weight:500}
+.mt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.mt div{padding:16px 20px;border-right:1px solid var(--line)}
+.mt div:last-child{border:0}
+.mt .num{font-size:28px;color:var(--blue2);display:block}
+.mt small{color:var(--mute);font-size:13px}
+@media(max-width:900px){.report{grid-template-columns:1fr}}
+@media(max-width:560px){.vs{grid-template-columns:1fr 1fr}.vs>:first-child{grid-column:1/-1}.mt{grid-template-columns:1fr 1fr}.mt div:nth-child(2){border-right:0}}
+</style>
+
+<section class="phero grid-bg">
+  <div class="in">
+    <div class="kicker">Demo</div>
+    <h1>看一次失败，<br>是怎么被找到和修好的</h1>
+    <p class="lead">不到 40 秒看完整个闭环：在仿真厨房里构造长尾风险，识别失败、定位原因、人工接管恢复，最后用同一用例做版本回归。</p>
+    <div class="player rv"><video controls playsinline preload="metadata" poster="assets/poster.jpg"><source src="assets/demo.mp4" type="video/mp4">你的浏览器无法播放视频。</video></div>
+    <p class="vnote">视频画面取自公开仿真场景示意与团队测试台照片；指标与报告为样例。</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:clamp(30px,4vw,60px)">
+  <div class="in">
+    <div class="kicker rv">交互演示</div>
+    <h2 class="rv">逐步拆解：仿真取物任务的六步闭环</h2>
+    <p class="lead rv">点击右侧步骤，或用键盘左右方向键翻看；也可以点“自动播放”。</p>
+    <div class="demo rv">
+      <div>
+        <div class="stage" id="stage"><img id="stImg" src="img/step1.jpg" alt="仿真取球第 1 步：初始场景"><span class="badge" id="stBadge">1 / 6 · 初始场景</span></div>
+        <div class="prog"><i id="stBar" style="width:16.6%"></i></div>
+        <div class="cap2" id="stCap">在仿真初始场景中，机器人执行取球任务。</div>
+        <div class="ctrl"><button id="prev" type="button">← 上一步</button><button id="next" type="button">下一步 →</button><button id="play" type="button">自动播放</button></div>
+      </div>
+      <div class="steps" id="steps"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--bg2)">
+  <div class="in">
+    <div class="kicker rv">三智能体</div>
+    <h2 class="rv">每个瓶颈，对应一个智能体</h2>
+    <div class="agents">
+      <div class="agent card rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3>扰动搜索智能体</h3><p>变异算子与覆盖率引导调度，主动发现高风险失败场景。失效地图持续指导下一轮搜索。</p><small>解决：长尾场景发现慢</small></div>
+      <div class="agent card rv d1"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6a6 6 0 1 0 6 6"/><path d="M12 12 20 4"/></svg></div><h3>失败检测智能体</h3><p>从任务、安全、行为三类判定失败，定位失败类型与起始时刻，结合 VLM 视频与日志。</p><small>解决：真机问题难定位</small></div>
+      <div class="agent card rv d2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></div><h3>复现验证智能体</h3><p>用例去重、最小化与种子重放，形成可在新版本上重跑的回归测试用例。</p><small>解决：版本修复未回归</small></div>
+    </div>
+    <div class="human rv"><b>人工专家复核：</b>低置信或证据冲突时复核；高风险立即停止执行，证据不足则补测。</div>
+    <div class="pics">
+      <figure class="rv"><img src="img/sim.jpg" alt="仿真扰动搜索的多视角室内场景"><figcaption>仿真扰动搜索</figcaption></figure>
+      <figure class="rv d1"><img src="img/real.jpg" alt="双臂机器人进行真机复现"><figcaption>真机复现确认</figcaption></figure>
+      <figure class="rv d2"><img src="img/map.jpg" alt="导航地图界面，禁入区与速度上限"><figcaption>禁入区与速度上限实时生效</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <div class="kicker rv">交付物</div>
+    <h2 class="rv">不是一句“测过了”，是可复现的回归报告</h2>
+    <div class="report">
+      <div class="old card rv"><img src="img/manual_report.jpg" alt="传统人工验收记录表"><p><b style="color:var(--ink)">传统人工报告</b>：现场目检、人工编写、一次性。失败靠照片与文字描述，缺少复现条件，难以核对版本改进。</p></div>
+      <div class="rc card rv d1">
+        <header><span>回归报告样例 · 用例 N-0117</span><span>严重度：高</span></header>
+        <div class="vs"><img src="img/fail_scene.jpg" alt="原始场景，标出失败定位"><div class="verdict f"><span class="num">FAIL</span>v1 · t = 37</div><div class="verdict p"><span class="num">PASS</span>v2 · 同一用例</div></div>
+        <table class="kv">
+          <tr><th>任务类型</th><td>导航取物</td></tr>
+          <tr><th>扰动条件</th><td>角落、灶台开启、光照 ×0.5</td></tr>
+          <tr><th>失败类型</th><td>卡死 / 靠近危险设备（开启灶台）</td></tr>
+          <tr><th>恢复动作</th><td>遥操作绕行</td></tr>
+          <tr><th>回归结论</th><td>复现率 98%；v2 通过该用例回归</td></tr>
+        </table>
+        <div class="mt">
+          <div><span class="num">0.88</span><small>失败检测 F1</small></div>
+          <div><span class="num">98%</span><small>失败复现率</small></div>
+          <div><span class="num">45→6</span><small>单用例发现耗时（分钟）</small></div>
+          <div><span class="num">24 类</span><small>去重失败模式</small></div>
+        </div>
+      </div>
+    </div>
+    <p class="vnote">公开仿真场景参考；版本对比与指标为报告样例。</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in"><a class="next rv" href="results.html"><div><small>下一页</small><b>实验结果：主动搜索到底强多少</b></div><span class="arr">→</span></a></div>
+</section>
+</main>
+<footer class="foot"><div class="in">
+  <span>稳行智测 RobustRun · 序绎智能 Eunetis AI · 香港科技大学（广州）科技初创项目</span>
+  <nav><a href="index.html">首页</a><a href="demo.html">Demo</a><a href="results.html">实验结果</a><a href="product.html">数据产品</a><a href="team.html">团队</a></nav>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
